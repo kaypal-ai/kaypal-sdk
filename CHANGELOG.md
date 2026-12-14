@@ -4,7 +4,7 @@
 
 ## 0.1.1 - server SDK
 
-- Initial public candidate of `@kaypal/server-sdk`.
+- Initial public release of `@kaypal/server-sdk`.
 - `createClient({ baseUrl, apiKey, fetchImpl?, timeoutMs? })`.
 - `listModels()` and non-streaming `chat({ text, model?, requestId })`.
 - Projects successful responses onto a fixed DTO surface; unknown credential, context,
@@ -14,7 +14,7 @@
 
 ## 0.1.0 - remote-web example
 
-- Initial public candidate of `@kaypal/remote-web-example`.
+- Initial public release of `@kaypal/remote-web-example`.
 - Demonstrates host-injected `window.jiuzhangSdk` calls: `init`, `getContext`,
   `requestCapability`, and local `interop:intent` subscription.
 - Includes an explicit offline fixture and a loopback-only static preview server.
