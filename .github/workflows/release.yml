@@ -45,7 +45,7 @@ jobs:
 
       - name: Dry run
         if: ${{ inputs.dry_run }}
-        run: echo "Dry run: tarballs verified; nothing published."
+        run: echo "Dry run - tarballs verified; nothing published."
 
       - name: Publish @kaypal/server-sdk
         if: ${{ !inputs.dry_run }}
