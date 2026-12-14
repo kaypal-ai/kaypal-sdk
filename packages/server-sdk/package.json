@@ -3,6 +3,15 @@
   "version": "0.1.1",
   "description": "万象开放平台服务端 HTTP SDK：createClient、listModels 与最小文本 chat。",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaypal-ai/kaypal-sdk.git",
+    "directory": "packages/server-sdk"
+  },
+  "homepage": "https://github.com/kaypal-ai/kaypal-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/kaypal-ai/kaypal-sdk/issues"
+  },
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./types/index.d.ts",

@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "万象开放平台 remote-web 第三方页面接入示例：注入式 window.jiuzhangSdk 的最小调用与离线 fixture。",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaypal-ai/kaypal-sdk.git",
+    "directory": "packages/remote-web-example"
+  },
+  "homepage": "https://github.com/kaypal-ai/kaypal-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/kaypal-ai/kaypal-sdk/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
