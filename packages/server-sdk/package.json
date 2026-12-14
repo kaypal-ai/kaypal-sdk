@@ -1,0 +1,43 @@
+{
+  "name": "@kaypal/server-sdk",
+  "version": "0.1.1",
+  "description": "万象开放平台服务端 HTTP SDK：createClient、listModels 与最小文本 chat。",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "types/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "example:offline": "node examples/server-client.mjs",
+    "example:live-models": "node examples/server-client.mjs --live-models",
+    "example:live-chat": "node examples/server-client.mjs --live-chat"
+  },
+  "keywords": [
+    "kaypal",
+    "wanxiang",
+    "sdk",
+    "api"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
+  }
+}

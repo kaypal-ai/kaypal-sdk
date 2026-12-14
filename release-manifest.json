@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "KAYPAL_SDK_RELEASE_MANIFEST",
+  "status": "release-candidate",
+  "note": "Hashes pinned to the 2026-12-14 release candidate with the confirmed copyright holder in NOTICE. Any rebuild must reproduce them.",
+  "packages": {
+    "@kaypal/server-sdk": {
+      "version": "0.1.1",
+      "tarball": "kaypal-server-sdk-0.1.1.tgz",
+      "sha256": "e5ddc0e1ee7ad2f521ac74bf2e145df987db12746ff59d496ea1e90878db8993",
+      "bytes": 16103
+    },
+    "@kaypal/remote-web-example": {
+      "version": "0.1.0",
+      "tarball": "kaypal-remote-web-example-0.1.0.tgz",
+      "sha256": "b499d1eeb8b89dadceb4bd959fe853c7cfd6fcb3dd14ed91a934e463b34f6479",
+      "bytes": 19167
+    }
+  }
+}

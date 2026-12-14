@@ -1,0 +1,37 @@
+{
+  "name": "@kaypal/remote-web-example",
+  "version": "0.1.0",
+  "description": "万象开放平台 remote-web 第三方页面接入示例：注入式 window.jiuzhangSdk 的最小调用与离线 fixture。",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo:offline": "node fixtures/offline-sdk.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "files": [
+    "README.md",
+    "index.html",
+    "src/bridge-controller.mjs",
+    "src/page.mjs",
+    "fixtures/app-manifest.json",
+    "fixtures/offline-sdk.mjs",
+    "scripts/serve.mjs",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "kaypal",
+    "wanxiang",
+    "remote-web",
+    "sdk",
+    "example"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "kaypal-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kaypal Open Platform public SDK and remote-web example",
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test packages/server-sdk/test/client.test.mjs packages/server-sdk/test/transport.test.mjs packages/server-sdk/test/errors.test.mjs",
+    "typecheck": "tsc -p packages/server-sdk/test/tsconfig.json",
+    "example:sdk": "node packages/server-sdk/examples/server-client.mjs",
+    "demo:remote-web": "node packages/remote-web-example/fixtures/offline-sdk.mjs",
+    "serve:remote-web": "node packages/remote-web-example/scripts/serve.mjs",
+    "verify:artifacts": "node scripts/verify-artifacts.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

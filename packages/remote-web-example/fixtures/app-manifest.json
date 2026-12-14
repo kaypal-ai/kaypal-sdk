@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "jiuzhang.app-manifest.v1",
+  "appId": "com.example.remoteexample.invalid",
+  "kind": "app",
+  "publisher": {
+    "publisherId": "pub-fixture-invalid-0000",
+    "name": "示例（伪）发布者 · 非真实主体",
+    "supportUrl": "https://example.invalid/support"
+  },
+  "name": "万象 remote-web 示例（形状占位清单）",
+  "description": "仅用于演示冻结 manifest schema 的形状；身份/签名/摘要均为明显无效的占位值，不可安装、未验签、未获授权。",
+  "icon": {
+    "type": "https",
+    "uri": "https://example.invalid/icon.png",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "category": "devtools",
+  "version": "0.1.0-example",
+  "channel": "stable",
+  "entry": "remote-web",
+  "canonicalUrl": "https://example.invalid/remote-web/index.html",
+  "allowedOrigins": ["https://example.invalid"],
+  "uiShell": "default",
+  "permissions": [],
+  "capabilities": ["evidence.write"],
+  "dataScope": {
+    "tenant": false,
+    "workspace": false,
+    "user": false,
+    "device": false
+  },
+  "runtimeRequirements": {
+    "os": ["win32"],
+    "arch": ["x64"],
+    "runtimes": ["node"]
+  },
+  "minShellVersion": "0.1.0",
+  "authContract": {
+    "type": "kaypal-app-session",
+    "audience": "example.invalid",
+    "tokenTtlSeconds": 300,
+    "refresh": "none"
+  },
+  "artifact": {
+    "type": "remote-manifest",
+    "uri": "https://example.invalid/app.manifest.json",
+    "sha256": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+    "signature": {
+      "algorithm": "ed25519",
+      "keyId": "key-fixture-invalid-0000",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  "lifecycle": {
+    "install": "manual",
+    "update": "manual",
+    "rollback": "manual",
+    "uninstall": "manual"
+  },
+  "health": {
+    "startupTimeoutSeconds": 30,
+    "readySignal": "ready",
+    "checks": ["https://example.invalid/health"]
+  },
+  "license": {
+    "spdxId": "LicenseRef-Example-Placeholder",
+    "name": "示例占位许可（非真实许可）"
+  },
+  "pricing": {
+    "entitlementRef": "example.invalid/no-entitlement",
+    "metering": "none"
+  },
+  "interop": {
+    "emits": [],
+    "accepts": []
+  },
+  "usage": {
+    "autostart": false,
+    "instancePolicy": "single",
+    "closePolicy": "destroy",
+    "restoreOnRestart": false
+  }
+}

@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run example:sdk
+      - run: npm run demo:remote-web
+
+  artifacts:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install -g npm@11.20.0
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: mkdir -p dist
+      - run: npm pack --workspace @kaypal/server-sdk --pack-destination dist
+      - run: npm pack --workspace @kaypal/remote-web-example --pack-destination dist
+      - run: npm run verify:artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarballs
+          path: dist/*.tgz
+          if-no-files-found: error

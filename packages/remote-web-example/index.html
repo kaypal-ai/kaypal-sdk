@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万象 remote-web 接入示例（离线示例）</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 18px 48px;
+    font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.6; color: #1b1e23; background: #f6f7f9;
+    max-width: 880px; margin-inline: auto;
+  }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; border-left: 3px solid #4a6cf7; padding-left: 8px; }
+  p.lead { margin: 0 0 16px; color: #555b66; font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.host { background: #e6ecff; color: #2943a8; }
+  .badge.offline { background: #fff1d6; color: #8a5a00; }
+  .badge.warn { background: #ffe0e0; color: #a12222; }
+  .card { background: #fff; border: 1px solid #e2e5ea; border-radius: 8px; padding: 14px 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  button, select {
+    font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px;
+    border: 1px solid #c7ccd6; background: #fff; color: #1b1e23; cursor: pointer;
+  }
+  button.primary { background: #4a6cf7; border-color: #4a6cf7; color: #fff; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  dl { margin: 0; display: grid; grid-template-columns: 160px 1fr; gap: 4px 12px; font-size: 13px; }
+  dt { color: #6a7280; }
+  dd { margin: 0; word-break: break-word; }
+  pre { margin: 0; background: #0f1115; color: #d6dae2; padding: 10px 12px; border-radius: 6px; font-size: 12px; overflow-x: auto; }
+  ul { margin: 8px 0; padding-left: 20px; font-size: 13px; color: #444a55; }
+  .muted { color: #6a7280; font-size: 12px; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>万象 remote-web 第三方页面接入示例</h1>
+  <p class="lead">
+    离线示例。演示注入式 <span class="mono">window.jiuzhangSdk</span> 的最小调用。
+    模式 <span class="badge host" id="mode-badge">REAL HOST</span>
+  </p>
+
+  <div class="toolbar">
+    <label class="muted" for="mode-select">模式</label>
+    <select id="mode-select">
+      <option value="host">真实宿主（默认）</option>
+      <option value="offline">离线 fixture（显式模拟）</option>
+    </select>
+    <button id="connect-btn" class="primary">连接</button>
+    <button id="capability-btn" disabled>申请 evidence.write</button>
+    <button id="dispose-btn">断开并清理</button>
+  </div>
+  <p class="muted" id="mode-note"></p>
+
+  <h2>连接状态</h2>
+  <div class="card">
+    <dl>
+      <dt>阶段</dt><dd id="phase">-</dd>
+      <dt>状态</dt><dd id="status">-</dd>
+      <dt>SDK 版本</dt><dd id="sdk-version" class="mono">-</dd>
+    </dl>
+  </div>
+
+  <h2>宿主派生上下文（仅白名单子集）</h2>
+  <div class="card">
+    <pre id="context">（未连接）</pre>
+    <p class="muted">仅显示 tenantId / userId / deviceId / appId / instanceId；不显示整份原始 context。</p>
+  </div>
+
+  <h2>能力申请（需用户点击）</h2>
+  <div class="card">
+    <dl>
+      <dt>能力</dt><dd class="mono">evidence.write</dd>
+      <dt>结果</dt><dd id="capability">idle</dd>
+      <dt>详情</dt><dd id="capability-detail" class="mono">-</dd>
+    </dl>
+    <p class="muted">只有真实 <span class="mono">{granted:true}</span> 才算通过；拒绝 / 非 granted / 错误一律视为未通过，且不自动重试。</p>
+  </div>
+
+  <h2>interop:intent（只显示，不转成任务/应用/命令）</h2>
+  <div class="card">
+    <dl>
+      <dt>收到次数</dt><dd id="intent-count">0</dd>
+      <dt>最近意图</dt><dd id="intent" class="mono">-</dd>
+    </dl>
+  </div>
+
+  <h2>错误（脱敏）</h2>
+  <div class="card">
+    <pre id="error">（无）</pre>
+    <p class="muted">只显示已登记错误码的固定短说明；未收录码折叠为固定兜底码，不回显原始 message / 栈 / requestId / 诊断。</p>
+  </div>
+
+  <h2>范围与限制</h2>
+  <ul>
+    <li>真实业务方法共 11 个：<span class="mono">getContext, getLaunchToken, requestCapability, createTask, getTask, emitEvent, writeEvidence, notify, openApp, pickFile, closeInstance</span>。</li>
+    <li><span class="mono">init</span> 是第 12 个 IPC 入口（经 <span class="mono">app-sdk:call</span>）；<span class="mono">on</span> 是本地订阅（不经 IPC）；<span class="mono">app-sdk:push</span> 是壳 → 应用下行通道。</li>
+    <li>本示例不会调用 <span class="mono">writeEvidence / createTask / models / fetch / upload / pickFile</span> 等未被选择的方法；也没有 emitEvent 演示。</li>
+    <li>宿主缺失时只显示明确未接入状态，绝不静默回退到离线 fixture；离线模式必须由使用者显式选择。</li>
+    <li>本页不验证真实来源/身份/权益；真实宿主链路（W09a/A11）另需验证。</li>
+  </ul>
+
+  <p class="muted">此页面不加载任何 CDN、分析脚本或外部资源。仅通过本地同源模块运行。</p>
+
+  <script type="module" src="./src/page.mjs"></script>
+</body>
+</html>
